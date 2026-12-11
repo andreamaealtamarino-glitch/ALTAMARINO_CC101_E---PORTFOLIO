@@ -1,0 +1,855 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Andrea Mae | E-Portfolio</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #eaf4ff;
+            color: #183d63;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* BACKGROUND ANIMATIONS */
+
+        .background-circle {
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            background: #c6e2ff;
+            border-radius: 50%;
+            top: -130px;
+            right: -100px;
+            animation: float 5s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        .background-circle2 {
+            position: fixed;
+            width: 250px;
+            height: 250px;
+            background: #b5d8fa;
+            border-radius: 50%;
+            bottom: -100px;
+            left: -80px;
+            animation: float 6s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        /* NAVIGATION BAR */
+
+        nav {
+            width: 100%;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.85);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #d8e8f7;
+        }
+
+        .nav-title {
+            font-size: 17px;
+            font-weight: bold;
+            color: #24649d;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #52789b;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #174a7e;
+        }
+
+        /* HOME SECTION */
+
+        .home {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 8%;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 520px;
+            background: rgba(255,255,255,0.85);
+            border: 1px solid white;
+            border-radius: 25px;
+            padding: 45px 50px;
+            box-shadow: 0 15px 45px rgba(55,105,155,0.15);
+            animation: appear 1s ease;
+        }
+
+        .content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 35px;
+        }
+
+        .information {
+            flex: 1;
+        }
+
+        .welcome {
+            color: #5895ca;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.15;
+            color: #174a7e;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #6388aa;
+            margin-bottom: 35px;
+        }
+
+        .details {
+            border-left: 4px solid #6ca8df;
+            padding-left: 18px;
+        }
+
+        .details p {
+            margin-bottom: 12px;
+            color: #52789b;
+            font-size: 14px;
+        }
+
+        .details strong {
+            color: #245d91;
+        }
+
+        .course {
+            font-size: 16px !important;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* PROFILE PHOTO */
+
+        .photo-container {
+            flex: 0 0 250px;
+        }
+
+        .profile-photo {
+            width: 250px;
+            height: 340px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 20px;
+            border: 5px solid white;
+            box-shadow: 0 10px 25px rgba(55,105,155,0.20);
+            animation: appear 1.5s ease;
+        }
+
+        /* ACTIVITIES, QUIZZES AND MIDTERM SECTIONS */
+
+        .activities {
+            padding: 90px 8%;
+            min-height: 85vh;
+            scroll-margin-top: 75px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-heading p {
+            color: #5895ca;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading h2 {
+            font-size: 38px;
+            color: #174a7e;
+        }
+
+        .section-heading .description {
+            color: #6388aa;
+            font-size: 14px;
+            letter-spacing: 0;
+            font-weight: normal;
+            margin-top: 12px;
+            line-height: 1.7;
+        }
+
+        /* ACTIVITY CARDS */
+
+        .activity-container {
+            max-width: 1050px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .activity-card {
+            background: rgba(255,255,255,0.90);
+            border: 1px solid white;
+            border-radius: 20px;
+            padding: 30px 25px;
+            box-shadow: 0 10px 30px rgba(55,105,155,0.10);
+            transition: 0.3s ease;
+            animation: appear 1s ease;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(55,105,155,0.18);
+        }
+
+        .activity-number {
+            width: 50px;
+            height: 50px;
+            background: #d9ecff;
+            color: #24649d;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 22px;
+        }
+
+        .activity-card h3 {
+            color: #174a7e;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .activity-card p {
+            color: #6388aa;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        /* FILE BUTTONS */
+
+        .activity-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .activity-button {
+            display: block;
+            text-decoration: none;
+            text-align: center;
+            background: #e2f1ff;
+            color: #245d91;
+            border: 1px solid #c6e2ff;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .activity-button:hover {
+            background: #24649d;
+            color: white;
+        }
+
+        /* MIDTERM IMAGE */
+
+        .midterm-image {
+            width: 100%;
+            max-width: 500px;
+            display: block;
+            margin: 0 auto 20px;
+            border-radius: 15px;
+            border: 5px solid white;
+            box-shadow: 0 10px 25px rgba(55,105,155,0.15);
+        }
+
+        /* GOODBYE SECTION */
+
+        .goodbye-section {
+            padding: 90px 8%;
+            text-align: center;
+            scroll-margin-top: 75px;
+        }
+
+        .goodbye-container {
+            max-width: 850px;
+            margin: auto;
+            padding: 50px 30px;
+            background: rgba(255,255,255,0.85);
+            border: 1px solid white;
+            border-radius: 25px;
+            box-shadow: 0 15px 45px rgba(55,105,155,0.15);
+            animation: appear 1s ease;
+        }
+
+        .goodbye-photo {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 50%;
+            border: 6px solid white;
+            box-shadow: 0 10px 25px rgba(55,105,155,0.20);
+            margin-bottom: 25px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .goodbye-message {
+            color: #174a7e;
+            font-size: clamp(25px, 4vw, 38px);
+            margin-bottom: 15px;
+        }
+
+        .goodbye-description {
+            color: #6388aa;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #8aabc9;
+            font-size: 12px;
+            letter-spacing: 2px;
+            background: rgba(255,255,255,0.65);
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(25px);
+            }
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 800px) {
+
+            .activity-container {
+                grid-template-columns: 1fr;
+            }
+
+            .home {
+                padding: 30px 5%;
+            }
+
+            .container {
+                padding: 30px;
+            }
+
+            .content {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .photo-container {
+                flex: none;
+            }
+
+            .profile-photo {
+                width: 190px;
+                height: 250px;
+            }
+
+            .details {
+                text-align: left;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .goodbye-section {
+                padding: 60px 5%;
+            }
+
+            .goodbye-container {
+                padding: 35px 20px;
+            }
+
+            .goodbye-photo {
+                width: 180px;
+                height: 180px;
+            }
+        }
+
+        @media (max-width: 450px) {
+
+            nav {
+                padding: 18px 5%;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-title {
+                font-size: 13px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .section-heading h2 {
+                font-size: 30px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- BACKGROUND CIRCLES -->
+
+    <div class="background-circle"></div>
+    <div class="background-circle2"></div>
+
+
+    <!-- NAVIGATION BAR -->
+
+    <nav>
+
+        <div class="nav-title">
+            MY E-PORTFOLIO
+        </div>
+
+        <div class="nav-links">
+
+            <a href="#home">HOME</a>
+
+            <a href="#activities">ACTIVITIES</a>
+
+            <a href="#quizzes">QUIZZES</a>
+
+            <a href="#midterm">MIDTERM</a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HOME / PROFILE SECTION -->
+
+    <section class="home" id="home">
+
+        <div class="container">
+
+            <main class="content">
+
+                <!-- PERSONAL INFORMATION -->
+
+                <div class="information">
+
+                    <p class="welcome">
+                        WELCOME TO MY E - PORTFOLIO
+                    </p>
+
+                    <h1>
+                        ALTAMARINO,<br>
+                        ANDREA MAE A.
+                    </h1>
+
+                    <p class="subtitle">
+                        BS - Information Technology Student
+                    </p>
+
+                    <div class="details">
+
+                        <p>
+                            <strong>Section:</strong> ITD IC
+                        </p>
+
+                        <p class="course">
+                            CC101 - INTRODUCTION TO COMPUTING
+                        </p>
+
+                        <p>
+                            FIRST SEMESTER | S.Y. 2026
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROFILE PHOTO -->
+
+                <div class="photo-container">
+
+                    <img
+                        src="profile.jpg"
+                        alt="Andrea Mae's Profile Picture"
+                        class="profile-photo">
+
+                </div>
+
+            </main>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- MY ACTIVITIES SECTION -->
+
+    <section class="activities" id="activities">
+
+        <div class="section-heading">
+
+            <p>MY ACADEMIC WORKS</p>
+
+            <h2>My Activities</h2>
+
+            <p class="description">
+                A collection of my activities and learning
+                experiences in Introduction to Computing.
+            </p>
+
+        </div>
+
+
+        <div class="activity-container">
+
+
+            <!-- ACTIVITY 1 -->
+
+            <div class="activity-card">
+
+                <div class="activity-number">01</div>
+
+                <h3>Activity 1</h3>
+
+                <p>
+                    My first activity for CC101 -
+                    Introduction to Computing.
+                </p>
+
+                <div class="activity-links">
+
+                    <a href="activity1.pdf"
+                       target="_blank"
+                       class="activity-button">
+
+                        VIEW ACTIVITY 1 (PDF)
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTIVITY 2 -->
+
+            <div class="activity-card">
+
+                <div class="activity-number">02</div>
+
+                <h3>Activity 2</h3>
+
+                <p>
+                    My second activity, consisting of
+                    two parts and different file formats.
+                </p>
+
+                <div class="activity-links">
+
+                    <a href="activity2_part1.pdf"
+                       target="_blank"
+                       class="activity-button">
+
+                        VIEW PART 1 (PDF)
+
+                    </a>
+
+                    <a href="activity2_part2.docx"
+                       download
+                       class="activity-button">
+
+                        DOWNLOAD PART 2 (WORD)
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTIVITY 3 -->
+
+            <div class="activity-card">
+
+                <div class="activity-number">03</div>
+
+                <h3>Activity 3</h3>
+
+                <p>
+                    My third activity for CC101 -
+                    Introduction to Computing.
+                </p>
+
+                <div class="activity-links">
+
+                    <a href="activity3.jpg"
+                       target="_blank"
+                       class="activity-button">
+
+                        VIEW ACTIVITY 3 (JPG)
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- MY QUIZZES SECTION -->
+
+    <section class="activities" id="quizzes">
+
+        <div class="section-heading">
+
+            <p>MY ASSESSMENTS</p>
+
+            <h2>My Quizzes</h2>
+
+            <p class="description">
+                A collection of my quizzes and assessments
+                in Introduction to Computing.
+            </p>
+
+        </div>
+
+
+        <div class="activity-container">
+
+
+            <!-- QUIZ 1 -->
+
+            <div class="activity-card">
+
+                <div class="activity-number">01</div>
+
+                <h3>Quiz 1</h3>
+
+                <p>
+                    My first quiz in CC101 -
+                    Introduction to Computing.
+                </p>
+
+                <div class="activity-links">
+
+                    <a href="quiz1.jpg"
+                       target="_blank"
+                       class="activity-button">
+
+                        VIEW QUIZ 1 (JPG)
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUIZ 2 -->
+
+            <div class="activity-card">
+
+                <div class="activity-number">02</div>
+
+                <h3>Quiz 2</h3>
+
+                <p>
+                    My second quiz and assessment
+                    in Introduction to Computing.
+                </p>
+
+                <div class="activity-links">
+
+                    <a href="quiz2.jpg"
+                       target="_blank"
+                       class="activity-button">
+
+                        VIEW QUIZ 2 (JPG)
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- MIDTERM EXAMINATION SECTION -->
+
+    <section class="activities" id="midterm">
+
+        <div class="section-heading">
+
+            <p>MAJOR ASSESSMENT</p>
+
+            <h2>Midterm Examination</h2>
+
+            <p class="description">
+                My midterm examination output for
+                CC101 - Introduction to Computing.
+            </p>
+
+        </div>
+
+
+        <div class="activity-container">
+
+            <div class="activity-card">
+
+                <div class="activity-number">MID</div>
+
+                <h3>Midterm Exam</h3>
+
+                <p>
+                    My midterm examination document
+                    and assessment output.
+                </p>
+
+                <div class="activity-links">
+
+                    <a href="midterm_exam.jpg"
+                       target="_blank"
+                       class="activity-button">
+
+                        VIEW MIDTERM EXAM (JPG)
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- GOODBYE SECTION -->
+
+    <section class="goodbye-section" id="goodbye">
+
+        <div class="goodbye-container">
+
+            <img
+                src="goodbye-photo.jpg"
+                alt="My Goodbye Photo"
+                class="goodbye-photo">
+
+            <h2 class="goodbye-message">
+                ArigaThanks for viewing my E-Portfolio!
+            </h2>
+
+            <p class="goodbye-description">
+                Every activity, quiz, and experience represents
+                a part of my learning journey in CC101.
+                Thank you for taking the time to explore my work!
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 ALTAMARINO, ANDREA MAE A.
+        | CC101 E-PORTFOLIO
+
+    </footer>
+
+
+</body>
+
+</html>
